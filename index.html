@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>概率分布交互演示</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>概率论 · 分布交互演示</h1>
+    <p class="subtitle">使用下拉菜单、滑块与按钮调节参数，观察 PMF / PDF 的实时变化</p>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">快速切换</p>
+      <nav class="dist-nav" id="distNav" aria-label="分布选择"></nav>
+    </aside>
+
+    <section class="content">
+      <article class="info-card" id="infoCard">
+        <h2 id="distTitle"></h2>
+        <p class="formula" id="distFormula"></p>
+        <p class="desc" id="distDesc"></p>
+      </article>
+
+      <section class="controls-panel" aria-label="参数控制">
+        <div class="controls-toolbar">
+          <div class="toolbar-item">
+            <label for="distSelect">分布类型</label>
+            <select id="distSelect" class="select"></select>
+          </div>
+          <div class="toolbar-item">
+            <label for="presetSelect">参数预设</label>
+            <select id="presetSelect" class="select"></select>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary" id="btnReset" title="恢复当前分布的默认参数">重置默认</button>
+            <button type="button" class="btn btn-secondary" id="btnRandom" title="在合法范围内随机生成参数">随机参数</button>
+            <button type="button" class="btn btn-primary" id="btnRefresh" title="重新绘制图形">刷新图形</button>
+          </div>
+        </div>
+
+        <p class="controls-hint">下方每个参数可用：数值框、滑块、± 按钮 三种方式调节</p>
+        <div class="controls" id="controls"></div>
+      </section>
+
+      <div class="chart-wrap">
+        <canvas id="distChart" aria-label="分布图形"></canvas>
+      </div>
+
+      <div class="stats" id="stats"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>概率论课程 · 交互式学习</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
